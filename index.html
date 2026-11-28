@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Yumicoin</title><script src="https://telegram.org/js/telegram-web-app.js"></script><link rel="stylesheet" href="style.css"></head>
+<body><main class="app">
+<header><div class="brand"><span class="logo">Y</span><div><b>YUMICOIN</b><small>Coin yig‘ing · Sovg‘a oling</small></div></div><div class="profile" id="username">O‘yinchi</div></header>
+<section class="balance"><small>JAMI BALANS</small><div><strong id="coins">0</strong><span> 🪙</span></div><small id="hint">Har bosishda coin oling</small></section>
+<section class="tap-area"><button id="coin" aria-label="Coin bosish"><span>Y</span><small>YUMI</small></button><p id="tapMsg">Coin yig‘ish uchun bosing</p></section>
+<section class="stats"><div><small>REFERALLAR</small><b id="refs">0</b></div><div><small>HAR BOSISH</small><b id="tapReward">1 🪙</b></div><div><small>KUNLIK BONUS</small><b id="dailyReward">25 🪙</b></div></section>
+<nav><button class="tab active" data-tab="home">🏠 Asosiy</button><button class="tab" data-tab="gifts">🎁 Sovg‘alar</button><button class="tab" data-tab="tasks">🎯 Vazifalar</button><button class="tab" data-tab="profile">👤 Profil</button></nav>
+<section id="home" class="panel"><button class="primary" id="daily">🎁 Kunlik bonusni olish</button><button class="secondary" id="share">👥 Do‘st taklif qilish</button></section>
+<section id="gifts" class="panel hidden"><h2>Sovg‘alar do‘koni</h2><div id="giftList"></div></section>
+<section id="tasks" class="panel hidden"><h2>Vazifalar</h2><article class="item"><span>📅</span><div><b>Har kuni o‘yinga kiring</b><small>Kunlik bonusni oling</small></div><button id="taskDaily">Olish</button></article><article class="item"><span>👥</span><div><b>Do‘stlarni taklif qiling</b><small>Har bir haqiqiy yangi foydalanuvchi uchun bonus</small></div><button id="taskShare">Taklif</button></article></section>
+<section id="profile" class="panel hidden"><h2>Profil</h2><p id="profileName"></p><p id="profileId"></p><button class="secondary" id="copyRef">Referal havolani nusxalash</button><div id="adminArea"></div></section>
+<div id="toast" class="toast"></div><footer>Yumicoin · Sinov versiyasi</footer></main><script src="app.js"></script></body></html>
