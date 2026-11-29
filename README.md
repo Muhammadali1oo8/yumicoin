@@ -1,28 +1,36 @@
-# Yumicoin Telegram Mini App — boshlang‘ich loyiha
+# Yumicoin 3.0 — yakuniy konfiguratsiyali loyiha
 
-## Muhim
-Bu boshlang‘ich MVP: coin bosish, kunlik bonus, referal, sovg‘alar do‘koni va admin API mavjud.
-Haqiqiy Telegram Mini App uchun HTTPS hosting kerak. Bot tokenini HTML/JS ichiga yoki ommaviy chatga hech qachon yozmang.
+Bu loyiha Telegram Mini App uchun tayyorlangan kengaytiriladigan asosiy versiya. Unda:
+- Tap, kunlik bonus, taklifnoma, ichki coin hisob-kitobi
+- Vazifalar (admin yaratadi; bajarilganini admin tasdiqlaydi)
+- Ichki sovg‘alar do‘koni
+- Umumiy chat (xabarni o‘chirish va shikoyat qilish)
+- Reyting jadvali va tranzaksiyalar
+- Egaga cheksiz coin rejimi (faqat `OWNER_ID` ga tegishli Telegram akkauntida)
+- Admin panel: foydalanuvchilar, coin berish/ayirish, bloklash, vazifalar, sovg‘alar, modullar, dizayn va chat foni
+- Modullarni yoqish/o‘chirish, nomi/emoji va tartibini o‘zgartirish
 
-## Ishga tushirish
-1. Node.js 20+ o‘rnating.
-2. `npm install`
-3. `.env.example` qiymatlarini hosting muhit o‘zgaruvchilariga kiriting.
-4. `npm start`
-5. Hosting sizga bergan HTTPS URL'ni BotFather > /mybots > bot > Bot Settings > Menu Button bo‘limiga kiriting.
+## Muhim cheklov
+Bu sozlanadigan modullar tizimi. Egasi mavjud modullarni boshqaradi; mutlaqo yangi murakkab dastur funksiyasini kodsiz yaratish imkoniyati yo‘q. Tashqi ijtimoiy tarmoq vazifalari avtomatik tekshirilmaydi: foydalanuvchi yuborgan topshiriq admin tomonidan ko‘rib chiqiladi. Coin — faqat ilova ichidagi ball, naqd pul yoki haqiqiy Telegram Stars emas.
 
-## Admin
-`ADMIN_IDS` ga o‘zingizning Telegram raqamli ID'ingizni kiriting. Admin API:
-- `GET /api/admin`
-- `POST /api/admin/settings` JSON: `{"tap_reward":2,"daily_reward":50,"referral_reward":100,"taps_per_day":1500}`
-- `POST /api/admin/gifts` JSON: `{"title":"Yangi sovg‘a","emoji":"🎁","price":5000,"active":true}`
-- `DELETE /api/admin/gifts/:id`
+## GitHub + Render orqali ishga tushirish
+1. ZIP ichidagi fayllarni GitHub repository'ga yuklang.
+2. Render'da shu repository uchun **Web Service** yarating.
+3. Build command: `npm install`
+4. Start command: `npm start`
+5. Environment variables bo‘limida `.env.example` dagi qiymatlarni kiriting:
+   - `BOT_TOKEN`: BotFather bergan token. Hech kimga yubormang.
+   - `OWNER_ID`: egasining Telegram raqamli ID raqami.
+   - `ADMIN_IDS`: admin ID'lari, vergul bilan. Egani ham qo‘shing.
+   - `WEBAPP_URL`: Render HTTPS manzili.
+   - `DB_PATH`: persistent disk ulangan bo‘lsa, masalan `/var/data/yumicoin.sqlite`.
+6. Render'da persistent disk ulang va mount path'ni `/var/data` qiling. `DB_PATH=/var/data/yumicoin.sqlite` deb belgilang. Disk bo‘lmasa, qayta deploy/restart vaqtida SQLite ma’lumotlari yo‘qolishi mumkin.
+7. Deploy tugagach `https://SIZNING-SERVICE.onrender.com/health` manzilini tekshiring.
+8. BotFather → `/mybots` → bot → Bot Settings → Menu Button orqali Mini App URL'ni Render HTTPS manziliga qo‘ying.
 
-Admin API hozircha API darajasida; qulay grafik admin panel keyingi bosqichda qo‘shiladi.
-
-## Xavfsizlik va cheklovlar
+## Xavfsizlik
 - Telegram `initData` serverda HMAC orqali tekshiriladi.
-- Ma'lumotlar SQLite'da saqlanadi.
-- Bu loyiha coinlarni ichki o‘yin ballari sifatida yuritadi. Pul yechish, haqiqiy sovg‘ani yetkazish yoki Stars to‘lovi avtomatik mavjud emas.
-- Ishga tushirishdan oldin rate limiting, backup, monitoring, maxfiylik siyosati, shartlar va sovg‘alarni bajarish jarayonini sozlang.
-- Bepul hosting uxlab qolishi yoki ma'lumotlarni o‘chirishi mumkin; doimiy SQLite saqlash hajmi mavjudligini tekshiring.
+- Admin amallari server tomonda `ADMIN_IDS` bilan cheklanadi.
+- Ega `OWNER_ID` bilan alohida aniqlanadi.
+- Tokenni GitHub kodiga yozmang. Faqat Render Environment Variables'da saqlang.
+- Bu ishlab chiqish uchun to‘liq funksiyali boshlang‘ich mahsulot; ommaviy ishga tushirishdan oldin xavfsizlik sinovi, zaxira nusxa va moderatsiya siyosatini tekshiring.
